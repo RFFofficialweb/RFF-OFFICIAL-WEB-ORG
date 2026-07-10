@@ -30,7 +30,6 @@
 
         body {
             background-color: var(--bg-dark);
-            /* प्रीमियम फुटबॉल स्टेडियम नाइट फ्लडलाइट्स एम्बिएंट बैकग्राउंड इफेक्ट */
             background-image: 
                 radial-gradient(at 50% 0%, rgba(0, 245, 255, 0.12) 0px, transparent 60%),
                 radial-gradient(at 0% 100%, rgba(56, 176, 0, 0.15) 0px, transparent 50%),
@@ -48,6 +47,7 @@
             background: #050811; z-index: 9999;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             text-align: center; padding: 2rem;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
         .football-loader {
             font-size: 3.5rem; color: var(--theme-green);
@@ -117,7 +117,9 @@
             box-shadow: 0 6px 15px rgba(56, 176, 0, 0.25); border-radius: 16px;
             padding: 12px; display: flex; align-items: center; gap: 14px; cursor: pointer;
             animation: cardFloat 3s infinite ease-in-out alternate;
+            transition: transform 0.2s;
         }
+        .pinned-card-premium:active { transform: scale(0.97); }
         @keyframes cardFloat {
             0% { transform: translateY(0); }
             100% { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(56, 176, 0, 0.35); }
@@ -138,8 +140,8 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             transition: transform 0.2s, border-color 0.3s, box-shadow 0.3s;
         }
-        .menu-item:active { transform: scale(0.96); }
-        .menu-item:hover { border-color: rgba(255,255,255,0.15); box-shadow: 0 6px 15px rgba(0,0,0,0.25); }
+        .menu-item:active { transform: scale(0.96); background: rgba(21, 30, 53, 0.9); }
+        .menu-item:hover { border-color: rgba(0, 245, 255, 0.3); box-shadow: 0 6px 15px rgba(0, 245, 255, 0.15); }
         .menu-left { display: flex; align-items: center; gap: 16px; }
         .menu-icon-box {
             width: 44px; height: 44px; border-radius: 12px;
@@ -155,9 +157,9 @@
         .back-btn {
             background: #192239; border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 10px 16px;
             border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; transition: background 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; transition: background 0.2s, transform 0.1s;
         }
-        .back-btn:active { background: #222d4a; }
+        .back-btn:active { background: #222d4a; transform: scale(0.95); }
 
         /* Compact Cards for Main Lists */
         .data-card {
@@ -165,7 +167,9 @@
             border: 1px solid rgba(255,255,255,0.06);
             border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; position: relative;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
         }
+        .data-card:active { transform: scale(0.98); }
         .badge-pinned {
             position: absolute; top: 12px; right: 14px;
             background: linear-gradient(45deg, rgba(56, 176, 0, 0.3), rgba(56, 176, 0, 0.1));
@@ -198,9 +202,10 @@
         .close-pop {
             float: right; width: 30px; height: 30px; background: rgba(255,255,255,0.06);
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            color: var(--theme-red); font-weight: bold; cursor: pointer; transition: background 0.2s;
+            color: var(--theme-red); font-weight: bold; cursor: pointer; transition: background 0.2s, transform 0.1s;
         }
         .close-pop:hover { background: rgba(239,35,60,0.15); }
+        .close-pop:active { transform: scale(0.9); }
 
         .popup-passport-wrapper { display: flex; justify-content: center; align-items: center; margin: 15px auto 12px auto; }
         .popup-passport-frame {
@@ -215,9 +220,17 @@
             background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
             color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 10px;
             font-size: 0.85rem; font-weight: 600; margin-top: 4px; box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
+            transition: transform 0.2s;
+        }
+        .popup-insta-btn:active { transform: scale(0.95); }
+
+        .popup-media {
+            width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px;
+            margin-top: 12px; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
-        /* 🔥 HIGH-TECH GLOWING ADMIN PANELS SYSTEM (न्यू डिज़ाइन) 🔥 */
+        /* HIGH-TECH GLOWING ADMIN PANELS SYSTEM */
         .admin-pane { 
             display: none; padding: 20px 16px; 
             background: linear-gradient(180deg, #090f1d 0%, #04070e 100%); 
@@ -230,7 +243,6 @@
             overflow-y: auto; animation: paneFadeIn 0.3s cubic-bezier(0.1, 1, 0.1, 1);
         }
         
-        /* फॉर्म ग्रुप्स और साइबर इनपुट फ़ील्ड्स */
         .form-group { margin-bottom: 16px; }
         .form-group label { 
             display: block; font-size: 0.85rem; color: var(--text-muted); 
@@ -248,7 +260,6 @@
             box-shadow: 0 0 10px var(--neon-glow-orange), inset 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        /* शानदार पब्लिश सबमिट बटन */
         .submit-btn {
             width: 100%; padding: 14px; background: linear-gradient(135deg, var(--theme-green), #2c8a00);
             border: none; border-radius: 12px; color: #fff; font-weight: 700; font-size: 1rem;
@@ -258,7 +269,6 @@
         }
         .submit-btn:active { transform: scale(0.97); box-shadow: 0 2px 6px var(--neon-glow-green); }
 
-        /* एडमिन के बड़े एक्शन मेनू बटन्स (3D Cyber Glow Look) */
         .admin-menu-btn {
             width: 100%; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 1rem;
             display: flex; align-items: center; justify-content: center; gap: 12px; border: none; 
@@ -280,7 +290,6 @@
         }
         .btn-del-prime:hover { box-shadow: 0 8px 20px rgba(239, 35, 60, 0.45); }
 
-        /* लाइव कंट्रोल्स कस्टमाइज्ड रो (Rows Inside Subpages) */
         .control-row {
             background: rgba(25, 35, 58, 0.55); backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -313,7 +322,7 @@
 
     <div class="top-navbar">
         <div class="brand-title"><i class="fa-solid fa-trophy" style="color:var(--theme-orange); margin-right:6px;"></i>Rajacharang Football Federation</div>
-        <a href="https://www.instagram.com/rajacharang_daily_football?igsh=MTN2NjJndG1zdTMxeA==" target="_blank" class="insta-badge">
+        <a href="https://www.instagram.com/rajacharang_daily_football?igsh=MTN2NjJndG1zdTMxeA==" target="_blank" class="insta-badge" onclick="playGlobalClickSound()">
             <i class="fa-brands fa-instagram"></i>
         </a>
     </div>
@@ -329,7 +338,7 @@
     <div class="pinned-row" id="pinned-slider-container"></div>
 
     <div id="dashboard-view" class="menu-stack">
-        <div class="menu-item" onclick="navigatetoModule('upcoming-matches')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('upcoming-matches')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(255,107,53,0.15); color:var(--theme-orange);"><i class="fa-solid fa-bolt"></i></div>
                 <h3>Upcoming Matches</h3>
@@ -337,7 +346,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="navigatetoModule('upcoming-events')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('upcoming-events')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(56,176,0,0.15); color:var(--theme-green);"><i class="fa-solid fa-star"></i></div>
                 <h3>Upcoming Events</h3>
@@ -345,7 +354,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="navigatetoModule('previous-matches')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('previous-matches')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(239,35,60,0.15); color:var(--theme-red);"><i class="fa-solid fa-circle-check"></i></div>
                 <h3>Previous Matches</h3>
@@ -353,7 +362,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="navigatetoModule('previous-events')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('previous-events')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(148,163,184,0.15); color:var(--text-muted);"><i class="fa-solid fa-clock-rotate-left"></i></div>
                 <h3>Previous Events</h3>
@@ -361,7 +370,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="navigatetoModule('about-players')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('about-players')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(255,107,53,0.15); color:var(--theme-orange);"><i class="fa-solid fa-shirt"></i></div>
                 <h3>About Players</h3>
@@ -369,7 +378,7 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="navigatetoModule('about-club')">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('about-club')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(56,176,0,0.15); color:var(--theme-green);"><i class="fa-solid fa-shield-halved"></i></div>
                 <h3>About Club</h3>
@@ -377,7 +386,15 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
-        <div class="menu-item" onclick="triggerAdminLoginGate()" style="border:1.5px dashed var(--theme-orange); background:rgba(255,107,53,0.04); box-shadow:0 0 15px rgba(255,107,53,0.1);">
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('extra-uploads')">
+            <div class="menu-left">
+                <div class="menu-icon-box" style="background:rgba(0,245,255,0.15); color:var(--cyber-blue);"><i class="fa-solid fa-photo-film"></i></div>
+                <h3>Galleries & Feeds</h3>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        </div>
+
+        <div class="menu-item" onclick="playGlobalClickSound(); triggerAdminLoginGate()" style="border:1.5px dashed var(--theme-orange); background:rgba(255,107,53,0.04); box-shadow:0 0 15px rgba(255,107,53,0.1);">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(255,183,3,0.15); color:#ffb703;"><i class="fa-solid fa-user-gear"></i></div>
                 <h3 style="color:#ffb703; font-weight:700;">Editor (Admin Control)</h3>
@@ -387,7 +404,7 @@
     </div>
 
     <div id="inner-view-pane" class="view-pane">
-        <button class="back-btn" onclick="returnToMainDashboard()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <button class="back-btn" onclick="playGlobalClickSound(); returnToMainDashboard()"><i class="fa-solid fa-arrow-left"></i> Back</button>
         <h2 id="inner-pane-title" style="font-size:1.4rem; margin-bottom:16px; border-left:4px solid var(--theme-green); padding-left:12px; font-weight:700;">Title</h2>
         <div id="inner-pane-cards-wrapper"></div>
     </div>
@@ -395,33 +412,34 @@
     <div id="admin-workspace-pane" class="admin-pane">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:14px;">
             <h3 style="color:var(--theme-orange); font-size:1.4rem; font-weight:800; text-shadow:0 2px 8px var(--neon-glow-orange);"><i class="fa-solid fa-screwdriver-wrench"></i> Admin Workspace</h3>
-            <button onclick="exitAdminWorkspace()" style="background:linear-gradient(135deg, var(--theme-red), #b71125); color:#fff; border:none; padding:8px 16px; border-radius:10px; font-weight:700; box-shadow:0 4px 10px rgba(239,35,60,0.25); cursor:pointer;">Exit Hub</button>
+            <button onclick="playGlobalClickSound(); exitAdminWorkspace()" style="background:linear-gradient(135deg, var(--theme-red), #b71125); color:#fff; border:none; padding:8px 16px; border-radius:10px; font-weight:700; box-shadow:0 4px 10px rgba(239,35,60,0.25); cursor:pointer;">Exit Hub</button>
         </div>
 
         <div style="background:var(--admin-card-bg); padding:20px; border-radius:18px; margin-bottom:24px; border:1px solid rgba(255,255,255,0.06); box-shadow:0 8px 25px rgba(0,0,0,0.4);">
             <h4 style="color:var(--theme-green); margin-bottom:16px; font-size:1.1rem; font-weight:700;"><i class="fa-solid fa-plus"></i> Upload New Content Data</h4>
             <div class="form-group">
                 <label>Select Segment Section to Add</label>
-                <select id="admin-table-selector" onchange="switchAdminFormLayout()">
+                <select id="admin-table-selector" onchange="playGlobalClickSound(); switchAdminFormLayout()">
                     <option value="matches">Matches Dashboard</option>
                     <option value="events">Events Board</option>
                     <option value="players">Players System Archive</option>
                     <option value="club_info">Club Data Blocks</option>
+                    <option value="extra_uploads">Extra Custom Page Uploads</option>
                     <option value="contacts">Footer Contact Settings</option>
                 </select>
             </div>
             <form id="admin-push-form" onsubmit="pushFormRowToCloud(event)">
                 <div id="admin-form-fields-target"></div>
-                <button type="submit" class="submit-btn">Publish Content Data</button>
+                <button type="submit" class="submit-btn" onclick="playGlobalClickSound()">Publish Content Data</button>
             </form>
         </div>
 
         <div style="margin-top:20px; display:flex; flex-direction:column; gap:4px;">
             <label style="font-size:0.8rem; color:var(--text-muted); font-weight:700; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Management Controls</label>
-            <button class="admin-menu-btn btn-pin-prime" onclick="openAdminSubPage('pin-page')">
+            <button class="admin-menu-btn btn-pin-prime" onclick="playGlobalClickSound(); openAdminSubPage('pin-page')">
                 <i class="fa-solid fa-thumbtack"></i> Manage Pins (पिन करें / हटाएं)
             </button>
-            <button class="admin-menu-btn btn-del-prime" onclick="openAdminSubPage('delete-page')">
+            <button class="admin-menu-btn btn-del-prime" onclick="playGlobalClickSound(); openAdminSubPage('delete-page')">
                 <i class="fa-solid fa-trash-can"></i> Delete Content (हटाने का ऑप्शन)
             </button>
         </div>
@@ -430,15 +448,16 @@
     <div id="admin-pin-sub-page" class="admin-sub-page">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:14px;">
             <h3 style="color:var(--theme-orange); font-weight:800; font-size:1.25rem;"><i class="fa-solid fa-thumbtack"></i> Manage Pins System</h3>
-            <button onclick="closeAdminSubPage('pin-page')" style="background:#192239; border:1px solid rgba(255,255,255,0.08); color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:600; cursor:pointer;">Back</button>
+            <button onclick="playGlobalClickSound(); closeAdminSubPage('pin-page')" style="background:#192239; border:1px solid rgba(255,255,255,0.08); color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:600; cursor:pointer;">Back</button>
         </div>
         <div class="form-group" style="background:var(--admin-card-bg); padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,0.04);">
             <label>Filter By Section Table Data Group</label>
-            <select id="pin-table-filter-dropdown" onchange="renderPinSubPageRows()">
+            <select id="pin-table-filter-dropdown" onchange="playGlobalClickSound(); renderPinSubPageRows()">
                 <option value="matches">Matches</option>
                 <option value="events">Events</option>
                 <option value="players">Players</option>
                 <option value="club_info">Club Info</option>
+                <option value="extra_uploads">Extra Feeds</option>
             </select>
         </div>
         <div id="pin-sub-page-list-wrapper" style="margin-top:16px;"></div>
@@ -447,15 +466,16 @@
     <div id="admin-delete-sub-page" class="admin-sub-page">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:14px;">
             <h3 style="color:var(--theme-red); font-weight:800; font-size:1.25rem;"><i class="fa-solid fa-trash-can"></i> Delete Content Data</h3>
-            <button onclick="closeAdminSubPage('delete-page')" style="background:#192239; border:1px solid rgba(255,255,255,0.08); color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:600; cursor:pointer;">Back</button>
+            <button onclick="playGlobalClickSound(); closeAdminSubPage('delete-page')" style="background:#192239; border:1px solid rgba(255,255,255,0.08); color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:600; cursor:pointer;">Back</button>
         </div>
         <div class="form-group" style="background:var(--admin-card-bg); padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,0.04);">
             <label>Filter By Section Table Data Group</label>
-            <select id="delete-table-filter-dropdown" onchange="renderDeleteSubPageRows()">
+            <select id="delete-table-filter-dropdown" onchange="playGlobalClickSound(); renderDeleteSubPageRows()">
                 <option value="matches">Matches</option>
                 <option value="events">Events</option>
                 <option value="players">Players</option>
                 <option value="club_info">Club Info</option>
+                <option value="extra_uploads">Extra Feeds</option>
             </select>
         </div>
         <div id="delete-sub-page-list-wrapper" style="margin-top:16px;"></div>
@@ -463,7 +483,7 @@
 
     <div class="pop-modal" id="global-popup-modal" onclick="closeTargetPopup(event)">
         <div class="pop-box">
-            <span class="close-pop" onclick="hidePopup()">&times;</span>
+            <span class="close-pop" onclick="playGlobalClickSound(); hidePopup()">&times;</span>
             <div id="popup-dynamic-inner-body"></div>
         </div>
     </div>
@@ -473,49 +493,103 @@
         <div id="footer-gmail-string" style="color:var(--text-muted); margin-top:4px; font-size:0.85rem;">Gmail: Loading info...</div>
         <hr style="border-image:linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent) 1; margin:16px 0;">
         <p style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.5px;">Developed by BSK DIGITAL DEVELOPMENT</p>
-        <a href="https://www.instagram.com/bsk_digital_development?igsh=MXIxamowNHgzdHlkdw==" target="_blank" style="color:var(--theme-green); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:4px; margin-top:4px;">
+        <a href="https://www.instagram.com/bsk_digital_development?igsh=MXIxamowNHgzdHlkdw==" target="_blank" style="color:var(--theme-green); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:4px; margin-top:4px;" onclick="playGlobalClickSound()">
             <i class="fa-brands fa-instagram"></i> bsk_digital_development
         </a>
     </footer>
 
     <script>
         const SUPABASE_PROJECT_URL = "https://lhrtatjkubuurssjpzxu.supabase.co";
-        const SUPABASE_ANON_PUBLIC_KEY = "sb_publishable_B6dUlPpZFPGXNYKfrazLYQ_YM-4d45t";
+        const SUPABASE_ANON_PUBLIC_KEY = "sb_publishable_B6dUlPpZFPGXNYKfrazLYQ_YM-4d45t"; 
         const _dbClient = supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_ANON_PUBLIC_KEY);
 
-        let localDbCopy = { matches: [], events: [], players: [], club_info: [], contacts: [] };
+        let localDbCopy = { matches: [], events: [], players: [], club_info: [], extra_uploads: [], contacts: [] };
+
+        function playGlobalClickSound() {
+            try {
+                let ctx = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = ctx.createOscillator();
+                let gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(580, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+            } catch (e) {
+                console.log("AudioContext initiation muted before focus:", e);
+            }
+        }
+
+        function parseTextMultimedia(detailsText) {
+            if (!detailsText) return '';
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = detailsText.match(urlRegex);
+            if (!matches) return '';
+            
+            let mediaHtml = '';
+            matches.forEach(url => {
+                const isVideo = url.match(/\.(mp4|webm|ogg)$/i) || url.includes('youtube.com') || url.includes('youtu.be');
+                if (isVideo) {
+                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        let embedUrl = url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/");
+                        mediaHtml += `<iframe class="popup-media" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+                    } else {
+                        mediaHtml += `<video src="${url}" class="popup-media" controls></video>`;
+                    }
+                } else {
+                    mediaHtml += `<img src="${url}" class="popup-media" onerror="this.style.display='none'">`;
+                }
+            });
+            return mediaHtml;
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
-                document.getElementById('loader').style.display = 'none';
+                const loaderNode = document.getElementById('loader');
+                if(loaderNode) {
+                    loaderNode.style.opacity = '0';
+                    loaderNode.style.visibility = 'hidden';
+                    setTimeout(() => { loaderNode.style.display = 'none'; }, 500);
+                }
                 document.getElementById('fifa-anthem').play().catch(() => console.log("Audio awaiting activation focus."));
-            }, 3000);
+            }, 4000);
+            
             fetchCloudSchemaRows();
         });
 
         async function fetchCloudSchemaRows() {
-            let m = await _dbClient.from('matches').select('*');
-            let e = await _dbClient.from('events').select('*');
-            let p = await _dbClient.from('players').select('*');
-            let c = await _dbClient.from('club_info').select('*');
-            let con = await _dbClient.from('contacts').select('*');
+            try {
+                let m = await _dbClient.from('matches').select('*');
+                let e = await _dbClient.from('events').select('*');
+                let p = await _dbClient.from('players').select('*');
+                let c = await _dbClient.from('club_info').select('*');
+                let ex = await _dbClient.from('extra_uploads').select('*');
+                let con = await _dbClient.from('contacts').select('*');
 
-            localDbCopy.matches = m.data || [];
-            localDbCopy.events = e.data || [];
-            localDbCopy.players = p.data || [];
-            localDbCopy.club_info = c.data || [];
-            localDbCopy.contacts = con.data || [];
+                localDbCopy.matches = m.data || [];
+                localDbCopy.events = e.data || [];
+                localDbCopy.players = p.data || [];
+                localDbCopy.club_info = c.data || [];
+                localDbCopy.extra_uploads = ex.data || [];
+                localDbCopy.contacts = con.data || [];
 
-            renderPinnedSliderRow();
-            setupFooterNode();
-            
-            if(document.getElementById('admin-pin-sub-page').style.display === 'block') renderPinSubPageRows();
-            if(document.getElementById('admin-delete-sub-page').style.display === 'block') renderDeleteSubPageRows();
+                renderPinnedSliderRow();
+                setupFooterNode();
+                
+                if(document.getElementById('admin-pin-sub-page').style.display === 'block') renderPinSubPageRows();
+                if(document.getElementById('admin-delete-sub-page').style.display === 'block') renderDeleteSubPageRows();
+            } catch (err) {
+                console.error("Database initialization fetch error:", err);
+            }
         }
 
         function setupFooterNode() {
             const el = document.getElementById('footer-gmail-string');
-            if(localDbCopy.contacts.length > 0) el.innerText = `Gmail: ${localDbCopy.contacts[0].email}`;
+            if(localDbCopy.contacts.length > 0 && localDbCopy.contacts[0]?.email) el.innerText = `Gmail: ${localDbCopy.contacts[0].email}`;
             else el.innerText = "Gmail: contact@rajacharang.org";
         }
 
@@ -528,6 +602,7 @@
             localDbCopy.events.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'event'}));
             localDbCopy.players.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'player'}));
             localDbCopy.club_info.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'club'}));
+            localDbCopy.extra_uploads.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'extra_feed'}));
 
             if(merged.length === 0) {
                 box.innerHTML = `<p style="color:var(--text-muted); font-size:0.8rem; padding-left:4px;">No pinned highlights on top row slide slider canvas right now.</p>`;
@@ -535,16 +610,17 @@
             }
 
             box.innerHTML = merged.map(item => {
-                let heading = item.name || item.title || `${item.teamA} VS ${item.teamB}`;
-                let positionText = item.position || 'Pinned Highlight';
+                let heading = item.name || item.title || `${item.teamA || 'Team A'} VS ${item.teamB || 'Team B'}`;
+                let positionText = item.position || item.details || 'Pinned Highlight';
                 let imgCode = `<i class="fa-solid fa-soccer-ball" style="font-size:1.5rem; color:var(--theme-orange);"></i>`;
                 
-                if(item.photo_url || item.media_url) {
-                    imgCode = `<img src="${item.photo_url || item.media_url}">`;
+                let mediaUrlSource = item.photo_url || item.media_url || item.photo_video_url;
+                if(mediaUrlSource) {
+                    imgCode = `<img src="${mediaUrlSource}">`;
                 }
 
                 return `
-                    <div class="pinned-card-premium" onclick="firePopupEvent('${item._type}', '${item.id}')">
+                    <div class="pinned-card-premium" onclick="playGlobalClickSound(); firePopupEvent('${item._type}', '${item.id}')">
                         <div class="pinned-img-box">${imgCode}</div>
                         <div style="flex:1; min-width:0;">
                             <span style="font-size:0.6rem; color:var(--theme-orange); font-weight:700; text-transform:uppercase;">${item._type}</span>
@@ -569,9 +645,10 @@
                 head.innerText = mode === 'upcoming' ? "Upcoming Matches" : "Previous Matches";
                 let set = localDbCopy.matches.filter(x => x.type === mode);
                 targetBox.innerHTML = set.map(m => `
-                    <div class="data-card" onclick="firePopupEvent('match', '${m.id}')">
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('match', '${m.id}')">
                         ${m.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
-                        <h3 style="font-size:1rem;">${m.teamA} <span style="color:var(--theme-orange);">vs</span> ${m.teamB}</h3>
+                        <h3 style="font-size:1rem;">${m.teamA || 'Team A'} <span style="color:var(--theme-orange);">vs</span> ${m.teamB || 'Team B'}</h3>
+                        ${m.photo_video_url ? parseTextMultimedia(m.photo_video_url) : ''}
                         <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${m.details || ''}</p>
                     </div>
                 `).join('') || '<p style="color:var(--text-muted);">No match records uploaded.</p>';
@@ -581,9 +658,10 @@
                 head.innerText = mode === 'upcoming' ? "Upcoming Events" : "Previous Events";
                 let set = localDbCopy.events.filter(x => x.type === mode);
                 targetBox.innerHTML = set.map(e => `
-                    <div class="data-card" onclick="firePopupEvent('event', '${e.id}')">
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('event', '${e.id}')">
                         ${e.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
-                        <h3 style="font-size:1rem;">${e.title}</h3>
+                        <h3 style="font-size:1rem;">${e.title || 'Untitled Event'}</h3>
+                        ${e.photo_video_url ? parseTextMultimedia(e.photo_video_url) : ''}
                         <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${e.details || ''}</p>
                     </div>
                 `).join('') || '<p style="color:var(--text-muted);">No event parameters logged.</p>';
@@ -591,7 +669,7 @@
             else if(targetKey === 'about-players') {
                 head.innerText = "Federation Players";
                 targetBox.innerHTML = localDbCopy.players.map(p => `
-                    <div class="data-card" style="display:flex; align-items:center; gap:12px; padding:8px 12px;" onclick="firePopupEvent('player', '${p.id}')">
+                    <div class="data-card" style="display:flex; align-items:center; gap:12px; padding:8px 12px;" onclick="playGlobalClickSound(); firePopupEvent('player', '${p.id}')">
                         ${p.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
                         <div class="player-frame-box">
                             ${p.photo_url ? `<img src="${p.photo_url}">` : '<i class="fa-solid fa-user" style="color:var(--text-muted); font-size:1.2rem;"></i>'}
@@ -607,12 +685,24 @@
             else if(targetKey === 'about-club') {
                 head.innerText = "About Federation Club";
                 targetBox.innerHTML = localDbCopy.club_info.map(c => `
-                    <div class="data-card" onclick="firePopupEvent('club', '${c.id}')">
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('club', '${c.id}')">
                         ${c.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
                         <h3 style="font-size:1rem;">${c.title || 'Overview'}</h3>
+                        ${c.media_url ? parseTextMultimedia(c.media_url) : ''}
                         <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; max-height:40px; overflow:hidden;">${c.details || ''}</p>
                     </div>
                 `).join('') || '<p style="color:var(--text-muted);">No logs added.</p>';
+            }
+            else if(targetKey === 'extra-uploads') {
+                head.innerText = "Galleries & Feeds Archive";
+                targetBox.innerHTML = localDbCopy.extra_uploads.map(ex => `
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('extra_feed', '${ex.id}')">
+                        ${ex.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
+                        <h3 style="font-size:1rem;">${ex.title || 'Uploaded Block'}</h3>
+                        ${ex.photo_video_url ? parseTextMultimedia(ex.photo_video_url) : ''}
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${ex.details || ''}</p>
+                    </div>
+                `).join('') || '<p style="color:var(--text-muted);">No dynamic posts added yet.</p>';
             }
         }
 
@@ -630,20 +720,26 @@
 
             if(type === 'match') {
                 let match = localDbCopy.matches.find(x => x.id == id);
-                target.innerHTML = `<h3 style="color:var(--theme-orange); font-size:1.2rem; margin-bottom:8px;">Match Summary</h3><h2>${match.teamA} VS ${match.teamB}</h2><p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${match.details || 'No data descriptions.'}</p>`;
+                if(!match) return;
+                let mediaEmbed = parseTextMultimedia(match.photo_video_url || match.details);
+                target.innerHTML = `<h3 style="color:var(--theme-orange); font-size:1.2rem; margin-bottom:8px;">Match Summary</h3><h2>${match.teamA || 'Team A'} VS ${match.teamB || 'Team B'}</h2>${mediaEmbed}<p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${match.details || 'No data descriptions.'}</p>`;
             }
             else if(type === 'event') {
                 let event = localDbCopy.events.find(x => x.id == id);
-                target.innerHTML = `<h3 style="color:var(--theme-green); font-size:1.2rem; margin-bottom:8px;">Event Description</h3><h2>${event.title}</h2><p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${event.details || 'No extended parameters logged.'}</p>`;
+                if(!event) return;
+                let mediaEmbed = parseTextMultimedia(event.photo_video_url || event.details);
+                target.innerHTML = `<h3 style="color:var(--theme-green); font-size:1.2rem; margin-bottom:8px;">Event Description</h3><h2>${event.title || 'Untitled'}</h2>${mediaEmbed}<p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${event.details || 'No extended parameters logged.'}</p>`;
             }
             else if(type === 'player') {
                 let p = localDbCopy.players.find(x => x.id == id);
+                if(!p) return;
                 let instagramLayout = 'N/A';
                 if(p.instagram && p.instagram.trim() !== '') {
                     let cleanUrl = p.instagram.trim();
                     if(!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) cleanUrl = 'https://instagram.com/' + cleanUrl;
-                    instagramLayout = `<a href="${cleanUrl}" target="_blank" class="popup-insta-btn"><i class="fa-brands fa-instagram"></i> Visit Profile</a>`;
+                    instagramLayout = `<a href="${cleanUrl}" target="_blank" class="popup-insta-btn" onclick="playGlobalClickSound()"><i class="fa-brands fa-instagram"></i> Visit Profile</a>`;
                 }
+                let mediaEmbed = parseTextMultimedia(p.other_info);
                 target.innerHTML = `
                     <h3 style="color:var(--theme-orange); font-size:1.1rem; text-align:center;">Player Profile</h3>
                     <div class="popup-passport-wrapper"><div class="popup-passport-frame">${p.photo_url ? `<img src="${p.photo_url}">` : '<i class="fa-solid fa-user" style="font-size:2.5rem; color:var(--text-muted);"></i>'}</div></div>
@@ -655,24 +751,30 @@
                         <div><b style="color:var(--text-muted)">Gmail:</b> ${p.gmail || 'N/A'}</div>
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><b style="color:var(--text-muted)">Instagram:</b> ${instagramLayout}</div>
                     </div>
+                    ${mediaEmbed}
                     <p style="font-size:0.85rem; color:var(--text-muted); margin-top:12px; text-align:center; line-height:1.4;">${p.other_info || ''}</p>
                 `;
             }
             else if(type === 'club') {
                 let club = localDbCopy.club_info.find(x => x.id == id);
-                let embed = '';
-                if(club.media_url) {
-                    if(club.media_type === 'video') embed = `<video src="${club.media_url}" class="popup-media" controls autoplay></video>`;
-                    else embed = `<img src="${club.media_url}" class="popup-media">`;
-                }
+                if(!club) return;
+                let embed = parseTextMultimedia(club.media_url);
                 target.innerHTML = `<h3 style="color:var(--theme-green); font-size:1.1rem; margin-bottom:6px;">Club Archive Block</h3><h2>${club.title || ''}</h2>${embed}<p style="font-size:0.9rem; color:var(--text-muted); margin-top:10px; line-height:1.4;">${club.details || ''}</p>`;
+            }
+            else if(type === 'extra_feed') {
+                let ex = localDbCopy.extra_uploads.find(x => x.id == id);
+                if(!ex) return;
+                let embed = parseTextMultimedia(ex.photo_video_url);
+                target.innerHTML = `<h3 style="color:var(--cyber-blue); font-size:1.1rem; margin-bottom:6px;">Feeds Post</h3><h2>${ex.title || ''}</h2>${embed}<p style="font-size:0.9rem; color:var(--text-muted); margin-top:10px; line-height:1.4;">${ex.details || ''}</p>`;
             }
         }
 
         function hidePopup() {
             const modal = document.getElementById('global-popup-modal');
-            modal.classList.remove('active');
-            setTimeout(() => modal.style.display = 'none', 300);
+            if(modal) {
+                modal.classList.remove('active');
+                setTimeout(() => modal.style.display = 'none', 300);
+            }
         }
 
         function closeTargetPopup(e) { if(e.target.id === 'global-popup-modal') hidePopup(); }
@@ -688,16 +790,20 @@
             let targetBox = document.getElementById('inner-pane-cards-wrapper');
             let contentString = '';
 
-            localDbCopy.matches.filter(m => m.teamA.toLowerCase().includes(val) || m.teamB.toLowerCase().includes(val)).forEach(r => {
-                contentString += `<div class="data-card" onclick="firePopupEvent('match','${r.id}')"><h3>[Match] ${r.teamA} VS ${r.teamB}</h3></div>`;
+            localDbCopy.matches.filter(m => (m.teamA?.toLowerCase().includes(val) || m.teamB?.toLowerCase().includes(val))).forEach(r => {
+                contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('match','${r.id}')"><h3>[Match] ${r.teamA || 'Team A'} VS ${r.teamB || 'Team B'}</h3></div>`;
             });
 
             localDbCopy.players.filter(p => p.name && p.name.toLowerCase().includes(val)).forEach(r => {
                 contentString += `
-                    <div class="data-card" style="display:flex; align-items:center; gap:12px;" onclick="firePopupEvent('player','${r.id}')">
-                        <div class="player-frame-box"><img src="${r.photo_url || ''}"></div>
+                    <div class="data-card" style="display:flex; align-items:center; gap:12px;" onclick="playGlobalClickSound(); firePopupEvent('player','${r.id}')">
+                        <div class="player-frame-box">${r.photo_url ? `<img src="${r.photo_url}">` : '<i class="fa-solid fa-user" style="color:var(--text-muted);"></i>'}</div>
                         <div><h3>${r.name}</h3><p style="font-size:0.8rem; color:var(--theme-orange);">${r.position || ''}</p></div>
                     </div>`;
+            });
+
+            localDbCopy.extra_uploads.filter(ex => ex.title && ex.title.toLowerCase().includes(val)).forEach(r => {
+                contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('extra_feed','${r.id}')"><h3>[Feed] ${r.title}</h3></div>`;
             });
 
             targetBox.innerHTML = contentString || `<p style="color:var(--text-muted); padding:10px;">No logs match criteria.</p>`;
@@ -743,12 +849,14 @@
                     <div class="form-group"><label>Home Team Title Name</label><input type="text" id="node-teamA" required></div>
                     <div class="form-group"><label>Away Team Title Name</label><input type="text" id="node-teamB" required></div>
                     <div class="form-group"><label>Timeline Type Group</label><select id="node-type"><option value="upcoming">Upcoming Match</option><option value="previous">Previous Match</option></select></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
                     <div class="form-group"><label>Extended Match Text Notes</label><input type="text" id="node-details"></div>
                 `;
             } else if(moduleKey === 'events') {
                 fieldsBucket.innerHTML = `
                     <div class="form-group"><label>Event Heading Title</label><input type="text" id="node-title" required></div>
                     <div class="form-group"><label>Category Type Timeline</label><select id="node-type"><option value="upcoming">Upcoming Event</option><option value="previous">Previous Event</option></select></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
                     <div class="form-group"><label>Description Content Details</label><input type="text" id="node-details"></div>
                 `;
             } else if(moduleKey === 'players') {
@@ -765,9 +873,15 @@
             } else if(moduleKey === 'club_info') {
                 fieldsBucket.innerHTML = `
                     <div class="form-group"><label>Overview Document Card Title</label><input type="text" id="node-title" required></div>
-                    <div class="form-group"><label>Attachment Object Asset Direct URL</label><input type="text" id="node-media_url" placeholder="https://"></div>
+                    <div class="form-group"><label>Attachment Object Asset Direct URL (Photo/Video Link)</label><input type="text" id="node-media_url" placeholder="https://"></div>
                     <div class="form-group"><label>Asset Type Format Select</label><select id="node-media_type"><option value="photo">Static Photo JPEG/PNG</option><option value="video">Streaming Media Video</option></select></div>
                     <div class="form-group"><label>Extended Description Layout Blocks Text</label><input type="text" id="node-details"></div>
+                `;
+            } else if(moduleKey === 'extra_uploads') {
+                fieldsBucket.innerHTML = `
+                    <div class="form-group"><label>Post Heading/Title</label><input type="text" id="node-title" required></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
+                    <div class="form-group"><label>Post Description / About Feed</label><input type="text" id="node-details"></div>
                 `;
             } else if(moduleKey === 'contacts') {
                 fieldsBucket.innerHTML = `
@@ -809,8 +923,8 @@
             }
 
             container.innerHTML = dataList.map(item => {
-                let titleString = item.name || item.title || `${item.teamA} VS ${item.teamB}`;
-                let imageSrc = item.photo_url || item.media_url || '';
+                let titleString = item.name || item.title || `${item.teamA || 'Team A'} VS ${item.teamB || 'Team B'}`;
+                let imageSrc = item.photo_url || item.media_url || item.photo_video_url || '';
                 let thumbnailHtml = imageSrc ? `<img src="${imageSrc}" class="admin-thumb">` : `<div class="admin-thumb" style="display:flex; align-items:center; justify-content:center; background:#050811;"><i class="fa-solid fa-file-invoice" style="color:var(--text-muted);"></i></div>`;
                 
                 return `
@@ -819,7 +933,7 @@
                             ${thumbnailHtml}
                             <span style="font-size:0.9rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:600; color:#fff;">${titleString}</span>
                         </div>
-                        <button onclick="executePinToggleMutation('${table}','${item.id}', ${item.is_pinned})" style="background:${item.is_pinned ? 'linear-gradient(135deg, #ff3851, var(--theme-red))' : 'linear-gradient(135deg, #38b000, #257a00)'}; color:#fff; font-weight:700; border:none; padding:8px 14px; border-radius:8px; font-size:0.75rem; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition:transform 0.1s;">
+                        <button onclick="playGlobalClickSound(); executePinToggleMutation('${table}','${item.id}', ${item.is_pinned})" style="background:${item.is_pinned ? 'linear-gradient(135deg, #ff3851, var(--theme-red))' : 'linear-gradient(135deg, #38b000, #257a00)'}; color:#fff; font-weight:700; border:none; padding:8px 14px; border-radius:8px; font-size:0.75rem; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition:transform 0.1s;">
                             ${item.is_pinned ? '<i class="fa-solid fa-thumbtack"></i> Unpin' : '<i class="fa-solid fa-thumbtack"></i> Pin to Top'}
                         </button>
                     </div>
@@ -839,8 +953,8 @@
             }
 
             container.innerHTML = dataList.map(item => {
-                let titleString = item.name || item.title || `${item.teamA} VS ${item.teamB}`;
-                let imageSrc = item.photo_url || item.media_url || '';
+                let titleString = item.name || item.title || `${item.teamA || 'Team A'} VS ${item.teamB || 'Team B'}`;
+                let imageSrc = item.photo_url || item.media_url || item.photo_video_url || '';
                 let thumbnailHtml = imageSrc ? `<img src="${imageSrc}" class="admin-thumb">` : `<div class="admin-thumb" style="display:flex; align-items:center; justify-content:center; background:#050811;"><i class="fa-solid fa-file-invoice" style="color:var(--text-muted);"></i></div>`;
 
                 return `
@@ -849,7 +963,7 @@
                             ${thumbnailHtml}
                             <span style="font-size:0.9rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:600; color:#fff;">${titleString}</span>
                         </div>
-                        <button onclick="executeCloudDeleteMutation('${table}','${item.id}')" style="background:linear-gradient(135deg, #ff3851, var(--theme-red)); color:#fff; font-weight:700; border:none; padding:8px 14px; border-radius:8px; font-size:0.75rem; cursor:pointer; box-shadow: 0 4px 10px rgba(239,35,60,0.25);">
+                        <button onclick="playGlobalClickSound(); executeCloudDeleteMutation('${table}','${item.id}')" style="background:linear-gradient(135deg, #ff3851, var(--theme-red)); color:#fff; font-weight:700; border:none; padding:8px 14px; border-radius:8px; font-size:0.75rem; cursor:pointer; box-shadow: 0 4px 10px rgba(239,35,60,0.25);">
                             <i class="fa-solid fa-trash"></i> Delete
                         </button>
                     </div>
