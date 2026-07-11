@@ -371,6 +371,22 @@
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
 
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('match-results')">
+            <div class="menu-left">
+                <div class="menu-icon-box" style="background:rgba(0,245,255,0.15); color:var(--cyber-blue);"><i class="fa-solid fa-square-poll-horizontal"></i></div>
+                <h3>Match Results</h3>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        </div>
+
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('best-players')">
+            <div class="menu-left">
+                <div class="menu-icon-box" style="background:rgba(56,176,0,0.15); color:var(--theme-green);"><i class="fa-solid fa-award"></i></div>
+                <h3>Best Players of Each Match</h3>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        </div>
+
         <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('about-players')">
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(255,107,53,0.15); color:var(--theme-orange);"><i class="fa-solid fa-shirt"></i></div>
@@ -391,6 +407,14 @@
             <div class="menu-left">
                 <div class="menu-icon-box" style="background:rgba(0,245,255,0.15); color:var(--cyber-blue);"><i class="fa-solid fa-photo-film"></i></div>
                 <h3>Galleries & Feeds</h3>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
+        </div>
+
+        <div class="menu-item" onclick="playGlobalClickSound(); navigatetoModule('others-section')">
+            <div class="menu-left">
+                <div class="menu-icon-box" style="background:rgba(148,163,184,0.15); color:var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></div>
+                <h3>Others Name Section</h3>
             </div>
             <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:0.8rem;"></i>
         </div>
@@ -423,9 +447,12 @@
                 <select id="admin-table-selector" onchange="playGlobalClickSound(); switchAdminFormLayout()">
                     <option value="matches">Matches Dashboard</option>
                     <option value="events">Events Board</option>
+                    <option value="match_results">Match Results</option>
+                    <option value="best_players">Best Players of Each Match</option>
                     <option value="players">Players System Archive</option>
                     <option value="club_info">Club Data Blocks</option>
                     <option value="extra_uploads">Extra Custom Page Uploads</option>
+                    <option value="others_section">Others Name Section</option>
                     <option value="contacts">Footer Contact Settings</option>
                 </select>
             </div>
@@ -456,9 +483,12 @@
             <select id="pin-table-filter-dropdown" onchange="playGlobalClickSound(); renderPinSubPageRows()">
                 <option value="matches">Matches</option>
                 <option value="events">Events</option>
+                <option value="match_results">Match Results</option>
+                <option value="best_players">Best Players</option>
                 <option value="players">Players</option>
                 <option value="club_info">Club Info</option>
                 <option value="extra_uploads">Extra Feeds</option>
+                <option value="others_section">Others Section</option>
             </select>
         </div>
         <div id="pin-sub-page-list-wrapper" style="margin-top:16px; padding-bottom: 80px;"></div>
@@ -474,9 +504,12 @@
             <select id="delete-table-filter-dropdown" onchange="playGlobalClickSound(); renderDeleteSubPageRows()">
                 <option value="matches">Matches</option>
                 <option value="events">Events</option>
+                <option value="match_results">Match Results</option>
+                <option value="best_players">Best Players</option>
                 <option value="players">Players</option>
                 <option value="club_info">Club Info</option>
                 <option value="extra_uploads">Extra Feeds</option>
+                <option value="others_section">Others Section</option>
             </select>
         </div>
         <div id="delete-sub-page-list-wrapper" style="margin-top:16px; padding-bottom: 80px;"></div>
@@ -504,7 +537,7 @@
         const SUPABASE_ANON_PUBLIC_KEY = "sb_publishable_B6dUlPpZFPGXNYKfrazLYQ_YM-4d45t"; 
         const _dbClient = supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_ANON_PUBLIC_KEY);
 
-        let localDbCopy = { matches: [], events: [], players: [], club_info: [], extra_uploads: [], contacts: [] };
+        let localDbCopy = { matches: [], events: [], match_results: [], best_players: [], players: [], club_info: [], extra_uploads: [], others_section: [], contacts: [] };
 
         function playGlobalClickSound() {
             try {
@@ -579,16 +612,22 @@
             try {
                 let m = await _dbClient.from('matches').select('*');
                 let e = await _dbClient.from('events').select('*');
+                let mr = await _dbClient.from('match_results').select('*');
+                let bp = await _dbClient.from('best_players').select('*');
                 let p = await _dbClient.from('players').select('*');
                 let c = await _dbClient.from('club_info').select('*');
                 let ex = await _dbClient.from('extra_uploads').select('*');
+                let os = await _dbClient.from('others_section').select('*');
                 let con = await _dbClient.from('contacts').select('*');
 
-                localDbCopy.matches = m.data || [];
-                localDbCopy.events = e.data || [];
-                localDbCopy.players = p.data || [];
-                localDbCopy.club_info = c.data || [];
-                localDbCopy.extra_uploads = ex.data || [];
+                localDbCopy.matches = (m.data || []).reverse();
+                localDbCopy.events = (e.data || []).reverse();
+                localDbCopy.match_results = (mr.data || []).reverse();
+                localDbCopy.best_players = (bp.data || []).reverse();
+                localDbCopy.players = (p.data || []).reverse();
+                localDbCopy.club_info = (c.data || []).reverse();
+                localDbCopy.extra_uploads = (ex.data || []).reverse();
+                localDbCopy.others_section = (os.data || []).reverse();
                 localDbCopy.contacts = con.data || [];
 
                 renderPinnedSliderRow();
@@ -614,9 +653,12 @@
 
             localDbCopy.matches.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'match'}));
             localDbCopy.events.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'event'}));
+            localDbCopy.match_results.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'match_result'}));
+            localDbCopy.best_players.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'best_player'}));
             localDbCopy.players.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'player'}));
             localDbCopy.club_info.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'club'}));
             localDbCopy.extra_uploads.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'extra_feed'}));
+            localDbCopy.others_section.filter(r => r.is_pinned).forEach(i => merged.push({...i, _type: 'others_section'}));
 
             if(merged.length === 0) {
                 box.innerHTML = `<p style="color:var(--text-muted); font-size:0.8rem; padding-left:4px;">No pinned highlights on top row slide slider canvas right now.</p>`;
@@ -633,11 +675,13 @@
                     imgCode = `<img src="${mediaUrlSource}">`;
                 }
 
+                let cleanTypeLabel = item._type.replace('_', ' ');
+
                 return `
                     <div class="pinned-card-premium" onclick="playGlobalClickSound(); firePopupEvent('${item._type}', '${item.id}')">
                         <div class="pinned-img-box">${imgCode}</div>
                         <div style="flex:1; min-width:0;">
-                            <span style="font-size:0.6rem; color:var(--theme-orange); font-weight:700; text-transform:uppercase;">${item._type}</span>
+                            <span style="font-size:0.6rem; color:var(--theme-orange); font-weight:700; text-transform:uppercase;">${cleanTypeLabel}</span>
                             <h4 style="font-size:0.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff;">${heading}</h4>
                             <p style="font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${positionText}</p>
                         </div>
@@ -680,6 +724,28 @@
                     </div>
                 `).join('') || '<p style="color:var(--text-muted);">No event parameters logged.</p>';
             }
+            else if(targetKey === 'match-results') {
+                head.innerText = "Match Results";
+                targetBox.innerHTML = localDbCopy.match_results.map(mr => `
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('match_result', '${mr.id}')">
+                        ${mr.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
+                        <h3 style="font-size:1rem;">${mr.title || 'Result Sheet'}</h3>
+                        ${mr.photo_video_url ? parseTextMultimedia(mr.photo_video_url) : ''}
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${mr.details || ''}</p>
+                    </div>
+                `).join('') || '<p style="color:var(--text-muted);">No match results logged.</p>';
+            }
+            else if(targetKey === 'best-players') {
+                head.innerText = "Best Players of Each Match";
+                targetBox.innerHTML = localDbCopy.best_players.map(bp => `
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('best_player', '${bp.id}')">
+                        ${bp.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
+                        <h3 style="font-size:1rem;">${bp.title || 'MVP Record'}</h3>
+                        ${bp.photo_video_url ? parseTextMultimedia(bp.photo_video_url) : ''}
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${bp.details || ''}</p>
+                    </div>
+                `).join('') || '<p style="color:var(--text-muted);">No MVP records logged.</p>';
+            }
             else if(targetKey === 'about-players') {
                 head.innerText = "Federation Players";
                 targetBox.innerHTML = localDbCopy.players.map(p => `
@@ -718,6 +784,17 @@
                     </div>
                 `).join('') || '<p style="color:var(--text-muted);">No dynamic posts added yet.</p>';
             }
+            else if(targetKey === 'others-section') {
+                head.innerText = "Others Section Feed";
+                targetBox.innerHTML = localDbCopy.others_section.map(os => `
+                    <div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('others_section', '${os.id}')">
+                        ${os.is_pinned ? '<span class="badge-pinned">PINNED</span>' : ''}
+                        <h3 style="font-size:1rem;">${os.title || 'Custom Logs'}</h3>
+                        ${os.photo_video_url ? parseTextMultimedia(os.photo_video_url) : ''}
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${os.details || ''}</p>
+                    </div>
+                `).join('') || '<p style="color:var(--text-muted);">No extra logs logged.</p>';
+            }
         }
 
         function returnToMainDashboard() {
@@ -743,6 +820,18 @@
                 if(!event) return;
                 let mediaEmbed = parseTextMultimedia(event.photo_video_url || event.details);
                 target.innerHTML = `<h3 style="color:var(--theme-green); font-size:1.2rem; margin-bottom:8px;">Event Description</h3><h2>${event.title || 'Untitled'}</h2>${mediaEmbed}<p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${event.details || 'No extended parameters logged.'}</p>`;
+            }
+            else if(type === 'match_result') {
+                let mr = localDbCopy.match_results.find(x => x.id == id);
+                if(!mr) return;
+                let mediaEmbed = parseTextMultimedia(mr.photo_video_url || mr.details);
+                target.innerHTML = `<h3 style="color:var(--cyber-blue); font-size:1.2rem; margin-bottom:8px;">Match Results</h3><h2>${mr.title || 'Result Sheet'}</h2>${mediaEmbed}<p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${mr.details || 'No data descriptions.'}</p>`;
+            }
+            else if(type === 'best_player') {
+                let bp = localDbCopy.best_players.find(x => x.id == id);
+                if(!bp) return;
+                let mediaEmbed = parseTextMultimedia(bp.photo_video_url || bp.details);
+                target.innerHTML = `<h3 style="color:var(--theme-green); font-size:1.2rem; margin-bottom:8px;">Best Match Player</h3><h2>${bp.title || 'MVP Profile'}</h2>${mediaEmbed}<p style="font-size:0.9rem; color:var(--text-muted); line-height:1.4; margin-top:8px;">${bp.details || 'No data descriptions.'}</p>`;
             }
             else if(type === 'player') {
                 let p = localDbCopy.players.find(x => x.id == id);
@@ -781,6 +870,12 @@
                 let embed = parseTextMultimedia(ex.photo_video_url);
                 target.innerHTML = `<h3 style="color:var(--cyber-blue); font-size:1.1rem; margin-bottom:6px;">Feeds Post</h3><h2>${ex.title || ''}</h2>${embed}<p style="font-size:0.9rem; color:var(--text-muted); margin-top:10px; line-height:1.4;">${ex.details || ''}</p>`;
             }
+            else if(type === 'others_section') {
+                let os = localDbCopy.others_section.find(x => x.id == id);
+                if(!os) return;
+                let embed = parseTextMultimedia(os.photo_video_url);
+                target.innerHTML = `<h3 style="color:var(--text-muted); font-size:1.1rem; margin-bottom:6px;">Others Log</h3><h2>${os.title || ''}</h2>${embed}<p style="font-size:0.9rem; color:var(--text-muted); margin-top:10px; line-height:1.4;">${os.details || ''}</p>`;
+            }
         }
 
         function hidePopup() {
@@ -808,6 +903,14 @@
                 contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('match','${r.id}')"><h3>[Match] ${r.teamA || 'Team A'} VS ${r.teamB || 'Team B'}</h3></div>`;
             });
 
+            localDbCopy.match_results.filter(mr => mr.title && mr.title.toLowerCase().includes(val)).forEach(r => {
+                contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('match_result','${r.id}')"><h3>[Result] ${r.title}</h3></div>`;
+            });
+
+            localDbCopy.best_players.filter(bp => bp.title && bp.title.toLowerCase().includes(val)).forEach(r => {
+                contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('best_player','${r.id}')"><h3>[MVP] ${r.title}</h3></div>`;
+            });
+
             localDbCopy.players.filter(p => p.name && p.name.toLowerCase().includes(val)).forEach(r => {
                 contentString += `
                     <div class="data-card" style="display:flex; align-items:center; gap:12px;" onclick="playGlobalClickSound(); firePopupEvent('player','${r.id}')">
@@ -818,6 +921,10 @@
 
             localDbCopy.extra_uploads.filter(ex => ex.title && ex.title.toLowerCase().includes(val)).forEach(r => {
                 contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('extra_feed','${r.id}')"><h3>[Feed] ${r.title}</h3></div>`;
+            });
+
+            localDbCopy.others_section.filter(os => os.title && os.title.toLowerCase().includes(val)).forEach(r => {
+                contentString += `<div class="data-card" onclick="playGlobalClickSound(); firePopupEvent('others_section','${r.id}')"><h3>[Others] ${r.title}</h3></div>`;
             });
 
             targetBox.innerHTML = contentString || `<p style="color:var(--text-muted); padding:10px;">No logs match criteria.</p>`;
@@ -873,6 +980,18 @@
                     <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
                     <div class="form-group"><label>Description Content Details</label><input type="text" id="node-details"></div>
                 `;
+            } else if(moduleKey === 'match_results') {
+                fieldsBucket.innerHTML = `
+                    <div class="form-group"><label>Match Result Sheet Title</label><input type="text" id="node-title" required></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
+                    <div class="form-group"><label>Result Data Descriptions</label><input type="text" id="node-details"></div>
+                `;
+            } else if(moduleKey === 'best_players') {
+                fieldsBucket.innerHTML = `
+                    <div class="form-group"><label>MVP Record Title / Player Name</label><input type="text" id="node-title" required></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
+                    <div class="form-group"><label>Performance Summary Details</label><input type="text" id="node-details"></div>
+                `;
             } else if(moduleKey === 'players') {
                 fieldsBucket.innerHTML = `
                     <div class="form-group"><label>Player Full Name</label><input type="text" id="node-name" required></div>
@@ -896,6 +1015,12 @@
                     <div class="form-group"><label>Post Heading/Title</label><input type="text" id="node-title" required></div>
                     <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
                     <div class="form-group"><label>Post Description / About Feed</label><input type="text" id="node-details"></div>
+                `;
+            } else if(moduleKey === 'others_section') {
+                fieldsBucket.innerHTML = `
+                    <div class="form-group"><label>Custom Log Title Name</label><input type="text" id="node-title" required></div>
+                    <div class="form-group"><label>Photo/Video URL Link</label><input type="text" id="node-photo_video_url" placeholder="https://"></div>
+                    <div class="form-group"><label>Extended Descriptions Notes</label><input type="text" id="node-details"></div>
                 `;
             } else if(moduleKey === 'contacts') {
                 fieldsBucket.innerHTML = `
@@ -999,3 +1124,4 @@
     </script>
 </body>
 </html>
+                        
